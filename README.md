@@ -1,0 +1,39 @@
+# Drownin Mini-lecteur
+
+Un mini-lecteur flottant pour Windows qui pilote Spotify Web dans Brave. Il affiche la pochette, le titre, l’artiste et la progression. Drownin est un projet indépendant de Spotify et de Brave.
+
+## Installation
+
+1. Télécharge `Drownin-Mini-Lecteur.exe` depuis [Releases](https://github.com/ZERRADMOUNAIM/drownin-mini-lecteur/releases/latest).
+2. Ouvre [Spotify Web](https://open.spotify.com/) dans [Brave](https://brave.com/) et lance un morceau.
+3. Double-clique sur l’exécutable. Le lecteur reste au-dessus des autres fenêtres.
+
+Utilise **Brave avec Shields activé** pour limiter les publicités pendant que tu écoutes Spotify Web. Brave peut bloquer certaines publicités, mais Spotify peut toujours en diffuser. Le blocage est géré par le navigateur. [Guide de Brave Shields](https://support.brave.app/hc/en-us/articles/360022806212-How-do-I-use-Shields-while-browsing)
+
+## Les trois modes
+
+| Mode | Commandes |
+| --- | --- |
+| Normal | Précédent, pause ou reprise et suivant. Clique sur le rectangle en haut à droite pour passer au mode compact. |
+| Compact | Pochette, pause ou reprise et suivant. Clique sur la pochette pour agrandir le lecteur. |
+| Disque | Clique sur le disque pour retrouver le dernier format utilisé. Clique ailleurs pour replier le lecteur en disque. |
+
+Le menu contextuel permet aussi de changer de mode ou de fermer le lecteur.
+
+## Compatibilité
+
+Le lecteur utilise les commandes média de Windows et suit la session de lecture active de Brave. Il a été vérifié sous Windows 11. Si un autre onglet de Brave prend la main, relance la lecture dans Spotify. Le lecteur utilise la session existante du navigateur, sans clé API ni connexion supplémentaire.
+
+## Compilation
+
+Sur Windows avec Windows PowerShell 5.1 et le compilateur du .NET Framework 4.x, exécute cette commande depuis le dossier du projet.
+
+```powershell
+powershell.exe -NoProfile -File .\build.ps1
+```
+
+L’exécutable est créé dans `dist\Drownin-Mini-Lecteur.exe`. L’interface WPF et les commandes média se trouvent dans `src/MiniLecteur.ps1`, et le lanceur Windows dans `src/Launch.cs`.
+
+## Licence
+
+Le code et l’icône Drownin sont sous [licence MIT](LICENSE).
