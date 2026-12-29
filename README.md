@@ -48,7 +48,7 @@ The screenshots show each mode in the bottom-right corner of a demo desktop. You
 
 ## Compatibility
 
-Drownin uses Windows media controls to follow Brave's active media session. It was tested on Windows 11. If another Brave tab takes over, resume playback in Spotify Web. The player uses your existing browser session, so you can open it without an API key or a separate sign-in. The v1.0.0 app interface is in French.
+Drownin uses Windows media controls to follow Brave's active media session. It was tested on Windows 11. If another Brave tab takes over, resume playback in Spotify Web. The player uses your existing browser session, so you can open it without an API key or a separate sign-in. The app interface is in English as of v1.0.1.
 
 ## Build from source
 

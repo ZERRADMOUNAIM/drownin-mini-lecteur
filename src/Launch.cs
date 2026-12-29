@@ -6,6 +6,11 @@ using System.Reflection;
 using System.Text;
 using System.Windows.Forms;
 
+[assembly: AssemblyTitle("Drownin Mini Player")]
+[assembly: AssemblyProduct("Drownin Mini Player")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
+
 internal static class Launch
 {
     [STAThread]

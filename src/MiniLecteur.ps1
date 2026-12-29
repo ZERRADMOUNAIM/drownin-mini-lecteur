@@ -15,7 +15,7 @@ $asTask = [System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object {
 
 function Receive-MediaResult($operation, [type]$resultType) {
     $task = $asTask.MakeGenericMethod($resultType).Invoke($null, @($operation))
-    if (!$task.Wait(1000)) { throw 'Windows ne répond pas.' }
+    if (!$task.Wait(1000)) { throw 'Windows is not responding.' }
     $task.Result
 }
 
@@ -30,12 +30,12 @@ function Find-BraveSession {
 
 if ($Check) {
     $session = Find-BraveSession
-    if (!$session) { throw 'Session Brave introuvable.' }
+    if (!$session) { throw 'No Brave media session was found.' }
     $track = Receive-MediaResult ($session.TryGetMediaPropertiesAsync()) $mediaType
     $info = $session.GetPlaybackInfo()
     [pscustomobject]@{
-        Titre = $track.Title; Artiste = $track.Artist; Lecture = $info.PlaybackStatus
-        Précédent = $info.Controls.IsPreviousEnabled; Suivant = $info.Controls.IsNextEnabled
+        Title = $track.Title; Artist = $track.Artist; Playback = $info.PlaybackStatus
+        Previous = $info.Controls.IsPreviousEnabled; Next = $info.Controls.IsNextEnabled
     }
     return
 }
@@ -46,7 +46,7 @@ try {
     [xml]$layout = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Drownin · Mini-lecteur" Width="364" Height="148" ResizeMode="NoResize"
+        Title="Drownin Mini Player" xml:lang="en-US" Width="364" Height="148" ResizeMode="NoResize"
         WindowStyle="None" Topmost="True" AllowsTransparency="True" Background="Transparent"
         FontFamily="Segoe UI" ShowInTaskbar="True">
   <Window.Resources>
@@ -74,11 +74,11 @@ try {
   </Window.Resources>
   <Window.ContextMenu>
     <ContextMenu>
-      <MenuItem Header="Mode normal"/>
-      <MenuItem Header="Mode compact"/>
-      <MenuItem Header="Réduire en disque"/>
+      <MenuItem Header="Normal mode"/>
+      <MenuItem Header="Compact mode"/>
+      <MenuItem Header="Collapse to disc"/>
       <Separator/>
-      <MenuItem Header="Fermer"/>
+      <MenuItem Header="Close"/>
     </ContextMenu>
   </Window.ContextMenu>
   <Grid>
@@ -116,28 +116,28 @@ try {
             <TextBlock x:Name="Artist" Foreground="#BDB1CE" FontSize="12" TextTrimming="CharacterEllipsis"/>
           </StackPanel>
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-6,-3,0">
-            <Button x:Name="CompactButton" Width="23" Height="23" ToolTip="Mode compact" AutomationProperties.Name="Mode compact">
+            <Button x:Name="CompactButton" Width="23" Height="23" ToolTip="Compact mode" AutomationProperties.Name="Compact mode">
               <Path Stroke="#BCB0CA" StrokeThickness="1.3" StrokeLineJoin="Round" Data="M0,0 H11 V8 H0 Z M1,4 H5 V7 H1 Z"/>
             </Button>
-            <Button x:Name="DiscButton" Width="23" Height="23" ToolTip="Réduire en disque" AutomationProperties.Name="Réduire en disque">
+            <Button x:Name="DiscButton" Width="23" Height="23" ToolTip="Collapse to disc" AutomationProperties.Name="Collapse to disc">
               <Grid Width="11" Height="11">
                 <Ellipse Stroke="#BCB0CA" StrokeThickness="1.3"/>
                 <Ellipse Fill="#BCB0CA" Width="2.5" Height="2.5"/>
               </Grid>
             </Button>
-            <Button x:Name="CloseButton" Width="23" Height="23" ToolTip="Fermer" AutomationProperties.Name="Fermer">
+            <Button x:Name="CloseButton" Width="23" Height="23" ToolTip="Close" AutomationProperties.Name="Close">
               <Path Stroke="#BCB0CA" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M0,0 L8,8 M8,0 L0,8"/>
             </Button>
           </StackPanel>
           <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,0,0,5">
-            <Button x:Name="Previous" Width="32" Height="32" IsEnabled="False" ToolTip="Morceau précédent" AutomationProperties.Name="Morceau précédent">
+            <Button x:Name="Previous" Width="32" Height="32" IsEnabled="False" ToolTip="Previous track" AutomationProperties.Name="Previous track">
               <Path Fill="#E8DDF5" Data="M0,0 H2 V12 H0 Z M12,0 V12 L3,6 Z"/>
             </Button>
             <Button x:Name="Toggle" Width="32" Height="32" Margin="6,0" IsEnabled="False" Background="#D5B9FF"
-                    ToolTip="Lecture" AutomationProperties.Name="Lecture">
+                    ToolTip="Play" AutomationProperties.Name="Play">
               <Path x:Name="ToggleGlyph" Fill="#201730" Data="M0,0 L11,7 L0,14 Z"/>
             </Button>
-            <Button x:Name="Next" Width="32" Height="32" IsEnabled="False" ToolTip="Morceau suivant" AutomationProperties.Name="Morceau suivant">
+            <Button x:Name="Next" Width="32" Height="32" IsEnabled="False" ToolTip="Next track" AutomationProperties.Name="Next track">
               <Path Fill="#E8DDF5" Data="M0,0 L9,6 L0,12 Z M10,0 H12 V12 H10 Z"/>
             </Button>
           </StackPanel>
@@ -148,7 +148,7 @@ try {
           <ColumnDefinition Width="36"/><ColumnDefinition Width="*"/><ColumnDefinition Width="36"/>
         </Grid.ColumnDefinitions>
         <TextBlock x:Name="Elapsed" Text="–:–" FontSize="10" Foreground="#BDB1CE" VerticalAlignment="Center"/>
-        <ProgressBar x:Name="Progress" Grid.Column="1" Height="4" Maximum="1" AutomationProperties.Name="Progression du morceau">
+        <ProgressBar x:Name="Progress" Grid.Column="1" Height="4" Maximum="1" AutomationProperties.Name="Track progress">
           <ProgressBar.Template>
             <ControlTemplate TargetType="ProgressBar">
               <Grid ClipToBounds="True">
@@ -166,7 +166,7 @@ try {
   <Border x:Name="CompactPanel" Visibility="Collapsed" Background="#1D1826" BorderBrush="#54436D"
           BorderThickness="1" CornerRadius="15" Padding="4">
     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
-      <Button x:Name="CompactArtButton" Width="40" Height="40" ToolTip="Agrandir le mini-lecteur" AutomationProperties.Name="Agrandir le mini-lecteur">
+      <Button x:Name="CompactArtButton" Width="40" Height="40" ToolTip="Expand mini player" AutomationProperties.Name="Expand mini player">
         <Grid Width="38" Height="38">
           <Grid.Clip><RectangleGeometry Rect="0,0,38,38" RadiusX="9" RadiusY="9"/></Grid.Clip>
           <Border Background="#392F4D"/>
@@ -176,16 +176,16 @@ try {
         </Grid>
       </Button>
       <Button x:Name="CompactToggle" Width="32" Height="32" Margin="5,0,3,0" IsEnabled="False" Background="#D5B9FF"
-              ToolTip="Lecture" AutomationProperties.Name="Lecture">
+              ToolTip="Play" AutomationProperties.Name="Play">
         <Path x:Name="CompactToggleGlyph" Fill="#201730" Data="M0,0 L11,7 L0,14 Z"/>
       </Button>
-      <Button x:Name="CompactNext" Width="32" Height="32" IsEnabled="False" ToolTip="Morceau suivant" AutomationProperties.Name="Morceau suivant">
+      <Button x:Name="CompactNext" Width="32" Height="32" IsEnabled="False" ToolTip="Next track" AutomationProperties.Name="Next track">
         <Path Fill="#E8DDF5" Data="M0,0 L9,6 L0,12 Z M10,0 H12 V12 H10 Z"/>
       </Button>
     </StackPanel>
   </Border>
   <Button x:Name="Disc" Width="50" Height="50" Visibility="Collapsed" Background="Transparent"
-          ToolTip="Rouvrir le mini-lecteur" AutomationProperties.Name="Rouvrir le mini-lecteur">
+          ToolTip="Reopen mini player" AutomationProperties.Name="Reopen mini player">
     <Button.Template>
       <ControlTemplate TargetType="Button">
         <Grid>
@@ -330,9 +330,9 @@ try {
         $Progress.Value = 0
         $Elapsed.Text = $Duration.Text = '–:–'
         $ToggleGlyph.Data = $CompactToggleGlyph.Data = [System.Windows.Media.Geometry]::Parse('M0,0 L11,7 L0,14 Z')
-        $Toggle.ToolTip = $CompactToggle.ToolTip = 'Lecture'
-        [System.Windows.Automation.AutomationProperties]::SetName($Toggle, 'Lecture')
-        [System.Windows.Automation.AutomationProperties]::SetName($CompactToggle, 'Lecture')
+        $Toggle.ToolTip = $CompactToggle.ToolTip = 'Play'
+        [System.Windows.Automation.AutomationProperties]::SetName($Toggle, 'Play')
+        [System.Windows.Automation.AutomationProperties]::SetName($CompactToggle, 'Play')
         $Previous.IsEnabled = $Toggle.IsEnabled = $Next.IsEnabled = $false
         $CompactToggle.IsEnabled = $CompactNext.IsEnabled = $false
     }
@@ -341,8 +341,8 @@ try {
         try {
             $script:session = Find-BraveSession
             if (!$script:session) {
-                $TrackTitle.Text = 'En attente de Spotify'
-                $Artist.Text = 'Lance un morceau dans Brave.'
+                $TrackTitle.Text = 'Waiting for Spotify'
+                $Artist.Text = 'Play a track in Brave.'
                 Reset-Display
                 return
             }
@@ -350,10 +350,10 @@ try {
             $info = $script:session.GetPlaybackInfo()
             $controls = $info.Controls
             $isPlaying = $info.PlaybackStatus -eq 'Playing'
-            $TrackTitle.Text = if ($track.Title) { $track.Title } else { 'Lecture dans Brave' }
+            $TrackTitle.Text = if ($track.Title) { $track.Title } else { 'Playing in Brave' }
             $TrackTitle.ToolTip = $TrackTitle.Text
             $Artist.Text = $track.Artist
-            $label = if ($isPlaying) { 'Pause' } else { 'Reprendre' }
+            $label = if ($isPlaying) { 'Pause' } else { 'Play' }
             $icon = if ($isPlaying) { 'M0,0 H4 V14 H0 Z M8,0 H12 V14 H8 Z' } else { 'M0,0 L11,7 L0,14 Z' }
             $ToggleGlyph.Data = $CompactToggleGlyph.Data = [System.Windows.Media.Geometry]::Parse($icon)
             $Toggle.ToolTip = $CompactToggle.ToolTip = $label
@@ -367,7 +367,7 @@ try {
             Update-Cover $track
         } catch {
             $script:manager = $script:session = $null
-            $TrackTitle.Text = 'Connexion à Brave…'
+            $TrackTitle.Text = 'Connecting to Brave…'
             $Artist.Text = ''
             Reset-Display
         }
@@ -391,9 +391,9 @@ try {
                     }
                 }
             }
-            if (!(Receive-MediaResult $operation ([bool]))) { $Artist.Text = 'Commande indisponible dans Brave.' }
+            if (!(Receive-MediaResult $operation ([bool]))) { $Artist.Text = 'Playback control unavailable in Brave.' }
         } catch {
-            $Artist.Text = 'Commande indisponible dans Brave.'
+            $Artist.Text = 'Playback control unavailable in Brave.'
         }
     }
 
@@ -410,7 +410,7 @@ try {
     $timer.Start()
     [void]$window.ShowDialog()
 } catch {
-    [void][System.Windows.MessageBox]::Show($_.Exception.Message, 'Drownin · Mini-lecteur')
+    [void][System.Windows.MessageBox]::Show($_.Exception.Message, 'Drownin Mini Player')
 } finally {
     $mutex.ReleaseMutex()
     $mutex.Dispose()
