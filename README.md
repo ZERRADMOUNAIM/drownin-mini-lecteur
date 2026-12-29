@@ -1,10 +1,12 @@
 # Drownin Mini-lecteur
 
+[![Télécharger Drownin Mini-lecteur pour Windows (.exe)](docs/bouton-telecharger.png)](https://github.com/ZERRADMOUNAIM/drownin-mini-lecteur/releases/latest/download/Drownin-Mini-Lecteur.exe)
+
 Un mini-lecteur flottant pour Windows qui pilote Spotify Web dans Brave. Il affiche la pochette, le titre, l’artiste et la progression. Drownin est un projet indépendant de Spotify et de Brave.
 
 ## Installation
 
-1. Télécharge `Drownin-Mini-Lecteur.exe` depuis [Releases](https://github.com/ZERRADMOUNAIM/drownin-mini-lecteur/releases/latest).
+1. Clique sur **Télécharger** en haut du README pour récupérer `Drownin-Mini-Lecteur.exe`.
 2. Ouvre [Spotify Web](https://open.spotify.com/) dans [Brave](https://brave.com/) et lance un morceau.
 3. Double-clique sur l’exécutable. Le lecteur reste au-dessus des autres fenêtres.
 
