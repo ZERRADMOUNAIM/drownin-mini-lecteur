@@ -20,6 +20,22 @@ Utilise **Brave avec Shields activé** pour limiter les publicités pendant que 
 
 Le menu contextuel permet aussi de changer de mode ou de fermer le lecteur.
 
+## Captures d’écran
+
+Les trois captures montrent le lecteur en bas à droite d’un bureau de démonstration. Tu peux déplacer le lecteur où tu veux.
+
+### Mode normal
+
+![Mode normal en bas à droite, avec la pochette, le morceau, les commandes et la progression](docs/captures/mode-normal.png)
+
+### Mode compact
+
+![Mode compact en bas à droite, avec la pochette, le bouton pause et le bouton suivant](docs/captures/mode-compact.png)
+
+### Mode disque
+
+![Mode disque en bas à droite, sous forme de pastille ronde cliquable](docs/captures/mode-disque.png)
+
 ## Compatibilité
 
 Le lecteur utilise les commandes média de Windows et suit la session de lecture active de Brave. Il a été vérifié sous Windows 11. Si un autre onglet de Brave prend la main, relance la lecture dans Spotify. Le lecteur utilise la session existante du navigateur, sans clé API ni connexion supplémentaire.
