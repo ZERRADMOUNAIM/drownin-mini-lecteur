@@ -16,6 +16,21 @@ If Spotify Web asks you to upgrade to Premium when you try to shrink its built-i
 
 Use **Brave with Shields enabled** to reduce ads while listening on Spotify Web. Shields may block some ads, and Spotify may still play others. Brave handles ad blocking. [Brave Shields guide](https://support.brave.app/hc/en-us/articles/360022806212-How-do-I-use-Shields-while-browsing)
 
+## Start in disc mode when you sign in
+
+1. Save `Drownin-Mini-Lecteur.exe` in a folder where you plan to keep it.
+2. Press **Win + R**, enter `shell:startup`, and press **Enter**.
+3. In the Startup folder, right-click an empty area and choose **New > Shortcut**.
+4. Enter the full path to the executable in quotes, followed by `--disc`. Replace the example path with your own.
+
+   ```text
+   "C:\Apps\Drownin-Mini-Lecteur.exe" --disc
+   ```
+
+5. Name the shortcut and click **Finish**. Drownin will open as a floating disc the next time you sign in. Click the disc to expand it.
+
+To turn off automatic startup, remove this shortcut from the Startup folder. [Microsoft's guide to startup apps](https://support.microsoft.com/en-us/windows/experience/startup-boot/configure-startup-applications-in-windows)
+
 ## Three player modes
 
 | Mode | Controls |
@@ -36,7 +51,9 @@ The screenshots show each mode in the bottom-right corner of a demo desktop. You
 
 ### Normal mode
 
-![Normal mode with cover art, track details, playback controls, and progress](docs/captures/mode-normal.png)
+The background uses a blurred version of the current track's cover art and changes with the track. The player uses a dark gradient while cover art is unavailable.
+
+![Normal mode with the current cover art blurred behind the track details and playback controls](docs/captures/mode-normal.png)
 
 ### Compact mode
 

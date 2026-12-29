@@ -8,13 +8,13 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Drownin Mini Player")]
 [assembly: AssemblyProduct("Drownin Mini Player")]
-[assembly: AssemblyVersion("1.0.1.0")]
-[assembly: AssemblyFileVersion("1.0.1.0")]
+[assembly: AssemblyVersion("1.0.2.0")]
+[assembly: AssemblyFileVersion("1.0.2.0")]
 
 internal static class Launch
 {
     [STAThread]
-    private static void Main()
+    private static void Main(string[] args)
     {
         try
         {
@@ -24,10 +24,12 @@ internal static class Launch
                 using (var gzip = new GZipStream(payload, CompressionMode.Compress, true))
                     script.CopyTo(gzip);
 
+                var startInDiscMode = Array.Exists(args, arg => StringComparer.OrdinalIgnoreCase.Equals(arg, "--disc"));
                 var command = "$data=[IO.MemoryStream]::new([Convert]::FromBase64String([Console]::ReadLine())); " +
                     "$gzip=[IO.Compression.GZipStream]::new($data,[IO.Compression.CompressionMode]::Decompress); " +
                     "$reader=[IO.StreamReader]::new($gzip); " +
-                    "try { & ([scriptblock]::Create($reader.ReadToEnd())) } finally { $reader.Dispose() }";
+                    "try { & ([scriptblock]::Create($reader.ReadToEnd()))" +
+                    (startInDiscMode ? " -StartInDiscMode" : "") + " } finally { $reader.Dispose() }";
                 var encoded = Convert.ToBase64String(Encoding.Unicode.GetBytes(command));
                 var powershell = Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe");
                 using (var process = Process.Start(new ProcessStartInfo(powershell, "-NoProfile -STA -EncodedCommand " + encoded)

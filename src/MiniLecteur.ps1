@@ -1,4 +1,4 @@
-﻿param([switch]$Check)
+﻿param([switch]$Check, [switch]$StartInDiscMode)
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName PresentationFramework, System.Runtime.WindowsRuntime
@@ -41,7 +41,14 @@ if ($Check) {
 }
 
 $mutex = New-Object System.Threading.Mutex($false, 'Local\MiniLecteurDrownin')
-if (!$mutex.WaitOne(0)) { $mutex.Dispose(); return }
+$reopen = [System.Threading.EventWaitHandle]::new(
+    $false, [System.Threading.EventResetMode]::AutoReset, 'Local\MiniLecteurDrowninReopen')
+if (!$mutex.WaitOne(0)) {
+    if (!$StartInDiscMode) { [void]$reopen.Set() }
+    $reopen.Dispose()
+    $mutex.Dispose()
+    return
+}
 try {
     [xml]$layout = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -82,14 +89,39 @@ try {
     </ContextMenu>
   </Window.ContextMenu>
   <Grid>
-  <Border x:Name="FullPanel" BorderBrush="#54436D" BorderThickness="1" CornerRadius="18" Padding="12">
+  <Border x:Name="FullPanel" BorderBrush="#54436D" BorderThickness="1" CornerRadius="18">
     <Border.Background>
       <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
         <GradientStop Color="#2B203A" Offset="0"/>
         <GradientStop Color="#15131C" Offset="0.82"/>
       </LinearGradientBrush>
     </Border.Background>
-    <Grid x:Name="MoveArea" Background="Transparent">
+    <Grid>
+    <Grid IsHitTestVisible="False">
+      <Grid.Clip><RectangleGeometry Rect="0,0,362,146" RadiusX="17" RadiusY="17"/></Grid.Clip>
+      <Image x:Name="FullBackdrop" Source="{Binding Source, ElementName=Cover}" Width="252"
+             HorizontalAlignment="Right" Stretch="UniformToFill" Opacity="0.78"
+             RenderOptions.BitmapScalingMode="HighQuality">
+        <Image.Effect><BlurEffect Radius="13"/></Image.Effect>
+        <Image.OpacityMask>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#00FFFFFF" Offset="0"/>
+            <GradientStop Color="#B0FFFFFF" Offset="0.46"/>
+            <GradientStop Color="#FFFFFFFF" Offset="0.78"/>
+          </LinearGradientBrush>
+        </Image.OpacityMask>
+      </Image>
+      <Border>
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#00151220" Offset="0.23"/>
+            <GradientStop Color="#80151220" Offset="0.64"/>
+            <GradientStop Color="#66151220" Offset="1"/>
+          </LinearGradientBrush>
+        </Border.Background>
+      </Border>
+    </Grid>
+    <Grid x:Name="MoveArea" Background="Transparent" Margin="12">
       <Grid.RowDefinitions>
         <RowDefinition Height="*"/><RowDefinition Height="22"/>
       </Grid.RowDefinitions>
@@ -161,6 +193,7 @@ try {
         <TextBlock x:Name="Duration" Grid.Column="2" Text="–:–" TextAlignment="Right"
                    FontSize="10" Foreground="#BDB1CE" VerticalAlignment="Center"/>
       </Grid>
+    </Grid>
     </Grid>
   </Border>
   <Border x:Name="CompactPanel" Visibility="Collapsed" Background="#1D1826" BorderBrush="#54436D"
@@ -404,14 +437,25 @@ try {
     $CompactNext.Add_Click({ Send-PlayerCommand 'Next' })
     $timer = [System.Windows.Threading.DispatcherTimer]::new()
     $timer.Interval = [TimeSpan]::FromMilliseconds(650)
-    $timer.Add_Tick({ Update-Player })
+    $timer.Add_Tick({
+        if ($reopen.WaitOne(0)) {
+            Set-PlayerMode $script:expandedMode
+            [void]$window.Activate()
+        }
+        Update-Player
+    })
     $window.Add_Closed({ $timer.Stop() })
+    if ($StartInDiscMode) {
+        $window.ShowActivated = $false
+        Set-PlayerMode 'Disc'
+    }
     Update-Player
     $timer.Start()
     [void]$window.ShowDialog()
 } catch {
     [void][System.Windows.MessageBox]::Show($_.Exception.Message, 'Drownin Mini Player')
 } finally {
+    $reopen.Dispose()
     $mutex.ReleaseMutex()
     $mutex.Dispose()
 }
