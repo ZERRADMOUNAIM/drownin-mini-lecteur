@@ -43,13 +43,13 @@ Right-click the player for a menu to switch modes or close it.
 
 ### Animated demo
 
-![Switching to compact mode, clicking the desktop to collapse into a disc, and clicking the disc to reopen the player](docs/captures/demo-trois-modes.gif)
+![Drownin above the Windows 11 taskbar. The demo switches to compact mode, collapses into a disc after a desktop click, and reopens when the disc is clicked.](docs/captures/demo-trois-modes.gif)
 
-Demo track: [Python by L’morphine](https://open.spotify.com/track/6w7iYSw27oApFy0M40WHww).
+The silent demo shows **Python** by **L’morphine**. [Listen on Spotify](https://open.spotify.com/track/6w7iYSw27oApFy0M40WHww).
 
 ## Screenshots
 
-The screenshots show each mode in the bottom-right corner of a demo desktop. You can drag the player to wherever you prefer.
+Each screenshot shows the full Windows 11 demo desktop, with Drownin in the bottom-right corner just above the taskbar. You can drag the player to wherever you prefer.
 
 ### Normal mode
 
