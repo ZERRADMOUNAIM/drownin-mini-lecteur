@@ -47,6 +47,8 @@ Right-click the player for a menu to switch modes or close it.
 
 The silent demo shows **Python** by **L’morphine**. [Listen on Spotify](https://open.spotify.com/track/6w7iYSw27oApFy0M40WHww).
 
+[See the launch post on X](https://x.com/jghanbo/status/2138027627890069732).
+
 ## Screenshots
 
 Each screenshot shows the full Windows 11 demo desktop, with Drownin in the bottom-right corner just above the taskbar. You can drag the player to wherever you prefer.
