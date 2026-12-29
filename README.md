@@ -1,65 +1,65 @@
-# Drownin Mini-lecteur
+# Drownin Mini Player
 
-[![Télécharger Drownin Mini-lecteur pour Windows (.exe)](docs/bouton-telecharger.png)](https://github.com/ZERRADMOUNAIM/drownin-mini-lecteur/releases/latest/download/Drownin-Mini-Lecteur.exe)
+[![Download Drownin Mini Player for Windows (.exe)](docs/bouton-telecharger.png)](https://github.com/ZERRADMOUNAIM/drownin-mini-lecteur/releases/latest/download/Drownin-Mini-Lecteur.exe)
 
-Un mini-lecteur flottant pour Windows qui pilote Spotify Web dans Brave. Il affiche la pochette, le titre, l’artiste et la progression. Drownin est un projet indépendant de Spotify et de Brave.
+Drownin is a free, always-on-top Windows mini-player for Spotify Web in Brave. It shows the cover art, track, artist, and playback progress. It is an independent project.
 
-## Un mini-lecteur plus petit, gratuitement
+## A smaller player with Spotify Free
 
-Spotify Web te propose Premium quand tu essaies de réduire davantage son mini-lecteur ? Avec Drownin, utilise le **mode compact** pour garder la pochette et les commandes, ou le **mode disque** pour réduire la fenêtre à une pastille flottante. Les deux modes sont accessibles avec un compte Spotify gratuit.
+If Spotify Web asks you to upgrade to Premium when you try to shrink its built-in mini-player, Drownin gives you two smaller layouts. **Compact mode** keeps the cover art and playback controls visible. **Disc mode** turns the player into a small floating disc. Both modes work with a free Spotify account.
 
 ## Installation
 
-1. Clique sur **Télécharger** en haut du README pour récupérer `Drownin-Mini-Lecteur.exe`.
-2. Ouvre [Spotify Web](https://open.spotify.com/) dans [Brave](https://brave.com/) et lance un morceau.
-3. Double-clique sur l’exécutable. Le lecteur reste au-dessus des autres fenêtres.
+1. Click **Download** at the top of this page to get `Drownin-Mini-Lecteur.exe`.
+2. Open [Spotify Web](https://open.spotify.com/) in [Brave](https://brave.com/) and start playing a track.
+3. Double-click the executable. The player stays above other windows.
 
-Utilise **Brave avec Shields activé** pour limiter les publicités pendant que tu écoutes Spotify Web. Brave peut bloquer certaines publicités, mais Spotify peut toujours en diffuser. Le blocage est géré par le navigateur. [Guide de Brave Shields](https://support.brave.app/hc/en-us/articles/360022806212-How-do-I-use-Shields-while-browsing)
+Use **Brave with Shields enabled** to reduce ads while listening on Spotify Web. Shields may block some ads, and Spotify may still play others. Brave handles ad blocking. [Brave Shields guide](https://support.brave.app/hc/en-us/articles/360022806212-How-do-I-use-Shields-while-browsing)
 
-## Les trois modes
+## Three player modes
 
-| Mode | Commandes |
+| Mode | Controls |
 | --- | --- |
-| Normal | Précédent, pause ou reprise et suivant. Clique sur le rectangle en haut à droite pour passer au mode compact. |
-| Compact | Pochette, pause ou reprise et suivant. Clique sur la pochette pour agrandir le lecteur. |
-| Disque | Un clic ailleurs replie le lecteur en disque. Clique sur le disque pour retrouver le dernier format utilisé. |
+| Normal | Previous, play or pause, and next. Click the rectangle in the top-right corner to switch to compact mode. |
+| Compact | Cover art, play or pause, and next. Click the cover art to go back to normal mode. |
+| Disc | Click anywhere outside the player to collapse it into a disc. Click the disc to restore the last layout. |
 
-Le menu contextuel permet aussi de changer de mode ou de fermer le lecteur.
+Right-click the player for a menu to switch modes or close it.
 
-### Démo animée
+### Animated demo
 
-![Passage du mode normal au mode compact, repli automatique en disque après un clic sur le bureau, puis réouverture au clic sur le disque](docs/captures/demo-trois-modes.gif)
+![Switching to compact mode, clicking the desktop to collapse into a disc, and clicking the disc to reopen the player](docs/captures/demo-trois-modes.gif)
 
-## Captures d’écran
+## Screenshots
 
-Les trois captures montrent le lecteur en bas à droite d’un bureau de démonstration. Tu peux déplacer le lecteur où tu veux.
+The screenshots show each mode in the bottom-right corner of a demo desktop. You can drag the player to wherever you prefer.
 
-### Mode normal
+### Normal mode
 
-![Mode normal en bas à droite, avec la pochette, le morceau, les commandes et la progression](docs/captures/mode-normal.png)
+![Normal mode with cover art, track details, playback controls, and progress](docs/captures/mode-normal.png)
 
-### Mode compact
+### Compact mode
 
-![Mode compact en bas à droite, avec la pochette, le bouton pause et le bouton suivant](docs/captures/mode-compact.png)
+![Compact mode with cover art, a pause button, and a next button](docs/captures/mode-compact.png)
 
-### Mode disque
+### Disc mode
 
-![Mode disque en bas à droite, sous forme de pastille ronde cliquable](docs/captures/mode-disque.png)
+![A small floating disc you can click to reopen the player](docs/captures/mode-disque.png)
 
-## Compatibilité
+## Compatibility
 
-Le lecteur utilise les commandes média de Windows et suit la session de lecture active de Brave. Il a été vérifié sous Windows 11. Si un autre onglet de Brave prend la main, relance la lecture dans Spotify. Le lecteur utilise la session existante du navigateur, sans clé API ni connexion supplémentaire.
+Drownin uses Windows media controls to follow Brave's active media session. It was tested on Windows 11. If another Brave tab takes over, resume playback in Spotify Web. The player uses your existing browser session, so you can open it without an API key or a separate sign-in. The v1.0.0 app interface is in French.
 
-## Compilation
+## Build from source
 
-Sur Windows avec Windows PowerShell 5.1 et le compilateur du .NET Framework 4.x, exécute cette commande depuis le dossier du projet.
+On Windows, use Windows PowerShell 5.1 and the .NET Framework 4.x C# compiler. Run this command from the repository root.
 
 ```powershell
 powershell.exe -NoProfile -File .\build.ps1
 ```
 
-L’exécutable est créé dans `dist\Drownin-Mini-Lecteur.exe`. L’interface WPF et les commandes média se trouvent dans `src/MiniLecteur.ps1`, et le lanceur Windows dans `src/Launch.cs`.
+The build creates `dist\Drownin-Mini-Lecteur.exe`. The WPF interface and media controls are in `src/MiniLecteur.ps1`. The Windows launcher is in `src/Launch.cs`.
 
 ## Licence
 
-Le code et l’icône Drownin sont sous [licence MIT](LICENSE).
+The source code and the Drownin icon are available under the [MIT License](LICENSE).
