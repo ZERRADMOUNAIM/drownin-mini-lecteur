@@ -4,6 +4,10 @@
 
 Un mini-lecteur flottant pour Windows qui pilote Spotify Web dans Brave. Il affiche la pochette, le titre, l’artiste et la progression. Drownin est un projet indépendant de Spotify et de Brave.
 
+## Un mini-lecteur plus petit, gratuitement
+
+Spotify Web te propose Premium quand tu essaies de réduire davantage son mini-lecteur ? Avec Drownin, utilise le **mode compact** pour garder la pochette et les commandes, ou le **mode disque** pour réduire la fenêtre à une pastille flottante. Les deux modes sont accessibles avec un compte Spotify gratuit.
+
 ## Installation
 
 1. Clique sur **Télécharger** en haut du README pour récupérer `Drownin-Mini-Lecteur.exe`.
