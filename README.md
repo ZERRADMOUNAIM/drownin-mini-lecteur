@@ -45,15 +45,17 @@ Right-click the player for a menu to switch modes or close it.
 
 ![Switching to compact mode, clicking the desktop to collapse into a disc, and clicking the disc to reopen the player](docs/captures/demo-trois-modes.gif)
 
+Demo track: [Python by L’morphine](https://open.spotify.com/track/6w7iYSw27oApFy0M40WHww).
+
 ## Screenshots
 
 The screenshots show each mode in the bottom-right corner of a demo desktop. You can drag the player to wherever you prefer.
 
 ### Normal mode
 
-The background uses a blurred version of the current track's cover art and changes with the track. The player uses a dark gradient while cover art is unavailable.
+The background animates a blurred version of the current track's cover art while the track plays. It changes with the track, and the player uses a dark gradient while cover art is unavailable.
 
-![Normal mode with the current cover art blurred behind the track details and playback controls](docs/captures/mode-normal.png)
+![Normal mode showing Python by L’morphine, with its cover art blurred behind the playback controls](docs/captures/mode-normal.png)
 
 ### Compact mode
 

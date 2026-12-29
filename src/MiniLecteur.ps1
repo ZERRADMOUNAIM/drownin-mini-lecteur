@@ -101,7 +101,13 @@ try {
       <Grid.Clip><RectangleGeometry Rect="0,0,362,146" RadiusX="17" RadiusY="17"/></Grid.Clip>
       <Image x:Name="FullBackdrop" Source="{Binding Source, ElementName=Cover}" Width="252"
              HorizontalAlignment="Right" Stretch="UniformToFill" Opacity="0.78"
-             RenderOptions.BitmapScalingMode="HighQuality">
+             RenderTransformOrigin="0.5,0.5" RenderOptions.BitmapScalingMode="HighQuality">
+        <Image.RenderTransform>
+          <TransformGroup>
+            <ScaleTransform ScaleX="1.19" ScaleY="1.19"/>
+            <TranslateTransform x:Name="BackdropOffset"/>
+          </TransformGroup>
+        </Image.RenderTransform>
         <Image.Effect><BlurEffect Radius="13"/></Image.Effect>
         <Image.OpacityMask>
           <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
@@ -245,7 +251,7 @@ try {
 '@
     $window = [Windows.Markup.XamlReader]::Load([System.Xml.XmlNodeReader]::new($layout))
     foreach ($name in 'FullPanel','CompactPanel','Disc','CloseButton','CompactButton','DiscButton','MoveArea',
-        'TrackTitle','Artist','Cover','CompactCover','DiscCover','Previous','Toggle','ToggleGlyph','Next',
+        'TrackTitle','Artist','Cover','FullBackdrop','BackdropOffset','CompactCover','DiscCover','Previous','Toggle','ToggleGlyph','Next',
         'CompactArtButton','CompactToggle','CompactToggleGlyph','CompactNext','Elapsed','Duration','Progress') {
         Set-Variable -Name $name -Value $window.FindName($name)
     }
@@ -313,6 +319,38 @@ try {
     $window.ContextMenu.Items[2].Add_Click({ Set-PlayerMode 'Disc' })
     $window.ContextMenu.Items[4].Add_Click({ $window.Close() })
 
+    $ease = [System.Windows.Media.Animation.SineEase]::new()
+    $ease.EasingMode = 'EaseInOut'
+    $panX = [System.Windows.Media.Animation.DoubleAnimation]::new(
+        -12, 12, [System.Windows.Duration]::new([TimeSpan]::FromSeconds(2.1)))
+    $panY = [System.Windows.Media.Animation.DoubleAnimation]::new(
+        -8, 8, [System.Windows.Duration]::new([TimeSpan]::FromSeconds(2.7)))
+    foreach ($pan in $panX, $panY) {
+        $pan.AutoReverse = $true
+        $pan.RepeatBehavior = [System.Windows.Media.Animation.RepeatBehavior]::Forever
+        $pan.EasingFunction = $ease
+        $pan.Freeze()
+    }
+    $script:backdropPlaying = $false
+    $script:backdropMoving = $false
+
+    function Update-BackdropMotion {
+        $moving = $script:backdropPlaying -and $FullBackdrop.IsVisible -and $null -ne $Cover.Source
+        if ($moving -eq $script:backdropMoving) { return }
+        $script:backdropMoving = $moving
+        $xProperty = [System.Windows.Media.TranslateTransform]::XProperty
+        $yProperty = [System.Windows.Media.TranslateTransform]::YProperty
+        if ($moving) {
+            $BackdropOffset.BeginAnimation($xProperty, $panX)
+            $BackdropOffset.BeginAnimation($yProperty, $panY)
+        } else {
+            $BackdropOffset.BeginAnimation($xProperty, $null)
+            $BackdropOffset.BeginAnimation($yProperty, $null)
+        }
+    }
+
+    $FullBackdrop.Add_IsVisibleChanged({ Update-BackdropMotion })
+
     function Update-Cover($track) {
         $key = @($track.Title, $track.Artist, $track.AlbumTitle) -join [char]31
         if ($key -eq $script:coverKey) { return }
@@ -359,7 +397,9 @@ try {
 
     function Reset-Display {
         $script:coverKey = $null
+        $script:backdropPlaying = $false
         $Cover.Source = $CompactCover.Source = $DiscCover.Source = $null
+        Update-BackdropMotion
         $Progress.Value = 0
         $Elapsed.Text = $Duration.Text = '–:–'
         $ToggleGlyph.Data = $CompactToggleGlyph.Data = [System.Windows.Media.Geometry]::Parse('M0,0 L11,7 L0,14 Z')
@@ -398,6 +438,8 @@ try {
                 ($isPlaying -and $controls.IsPauseEnabled) -or (!$isPlaying -and $controls.IsPlayEnabled)
             Update-Timeline ($script:session.GetTimelineProperties()) $info $isPlaying
             Update-Cover $track
+            $script:backdropPlaying = $isPlaying
+            Update-BackdropMotion
         } catch {
             $script:manager = $script:session = $null
             $TrackTitle.Text = 'Connecting to Brave…'
