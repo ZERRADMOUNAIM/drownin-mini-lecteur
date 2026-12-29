@@ -16,9 +16,13 @@ Utilise **Brave avec Shields activé** pour limiter les publicités pendant que 
 | --- | --- |
 | Normal | Précédent, pause ou reprise et suivant. Clique sur le rectangle en haut à droite pour passer au mode compact. |
 | Compact | Pochette, pause ou reprise et suivant. Clique sur la pochette pour agrandir le lecteur. |
-| Disque | Clique sur le disque pour retrouver le dernier format utilisé. Clique ailleurs pour replier le lecteur en disque. |
+| Disque | Un clic ailleurs replie le lecteur en disque. Clique sur le disque pour retrouver le dernier format utilisé. |
 
 Le menu contextuel permet aussi de changer de mode ou de fermer le lecteur.
+
+### Démo animée
+
+![Passage du mode normal au mode compact, repli automatique en disque après un clic sur le bureau, puis réouverture au clic sur le disque](docs/captures/demo-trois-modes.gif)
 
 ## Captures d’écran
 
