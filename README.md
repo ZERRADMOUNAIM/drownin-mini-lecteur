@@ -24,6 +24,8 @@ If Spotify Web asks you to upgrade to Premium when you try to shrink its built-i
 
 Keep the extracted folder in place after setup. The player uses the extension for Spotify's track information and playback controls.
 
+![Five-step Brave extension setup. Extract the ZIP, register the local bridge in PowerShell, enable Developer mode, load the Brave Extension folder, then refresh Spotify Web.](docs/captures/brave-extension-setup.gif)
+
 Use **Brave with Shields enabled** to reduce ads while listening on Spotify Web. Shields may block some ads, and Spotify may still play others. Brave handles ad blocking. [Brave Shields guide](https://support.brave.app/hc/en-us/articles/360022806212-How-do-I-use-Shields-while-browsing)
 
 ## Start in disc mode when you sign in
