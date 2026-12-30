@@ -11,8 +11,18 @@ If Spotify Web asks you to upgrade to Premium when you try to shrink its built-i
 ## Installation
 
 1. Click **Download** at the top of this page to get `Drownin-Mini-Lecteur.exe`.
-2. Open [Spotify Web](https://open.spotify.com/) in [Brave](https://brave.com/) and start playing a track.
-3. Double-click the executable. The player stays above other windows.
+2. Download the [Brave extension and local bridge](https://github.com/ZERRADMOUNAIM/drownin-mini-lecteur/releases/latest/download/Drownin-Brave-Extension.zip) and extract the ZIP to a folder you plan to keep.
+3. Open PowerShell in the extracted folder and run:
+
+   ```powershell
+   Unblock-File -LiteralPath .\Register-PlaylistHost.ps1
+   powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\Register-PlaylistHost.ps1
+   ```
+
+4. In [Brave](https://brave.com/), open `brave://extensions` and turn on **Developer mode**. Click **Load unpacked** and select the **Brave Extension** folder from the ZIP. If **Drownin Playlist** is already installed from that folder, click **Reload** on its card.
+5. Open or refresh [Spotify Web](https://open.spotify.com/) in Brave and start playing a track. Double-click `Drownin-Mini-Lecteur.exe`.
+
+Keep the extracted folder in place after setup. The player uses the extension for Spotify's track information and playback controls.
 
 Use **Brave with Shields enabled** to reduce ads while listening on Spotify Web. Shields may block some ads, and Spotify may still play others. Brave handles ad blocking. [Brave Shields guide](https://support.brave.app/hc/en-us/articles/360022806212-How-do-I-use-Shields-while-browsing)
 
@@ -40,6 +50,15 @@ To turn off automatic startup, remove this shortcut from the Startup folder. [Mi
 | Disc | Click anywhere outside the player to collapse it into a disc. Click the disc to restore the last layout. |
 
 Right-click the player for a menu to switch modes or close it.
+
+### Browse, search, and seek
+
+1. Open a playlist on Spotify Web in Brave, then click **Playlist** in Drownin's normal mode. The rest of the playlist loads automatically. **Load more** lets you retry when more tracks are available.
+2. Type a title, an artist, or both in **Search by title or artist**, then click a result to play it in Spotify. Use **×** to clear the search.
+3. Look for **NOW** beside the current track. Click **Now playing** to jump to its row when the track is in the open playlist.
+4. Click the playback bar or drag its thumb to seek within the current track.
+
+![Opening a playlist, searching by title or artist, selecting a track, and seeking on the playback bar](docs/captures/playlist-search.gif)
 
 ### Animated demo
 
@@ -69,7 +88,7 @@ The background animates a blurred version of the current track's cover art while
 
 ## Compatibility
 
-Drownin uses Windows media controls to follow Brave's active media session. It was tested on Windows 11. If another Brave tab takes over, resume playback in Spotify Web. The player uses your existing browser session, so you can open it without an API key or a separate sign-in. The app interface is in English as of v1.0.1.
+Drownin was tested on Windows 11 with Spotify Web in Brave. Its extension reads and controls Spotify tabs only, so playback in YouTube or another site stays independent. The player uses your existing Spotify session.
 
 ## Build from source
 
@@ -79,7 +98,7 @@ On Windows, use Windows PowerShell 5.1 and the .NET Framework 4.x C# compiler. R
 powershell.exe -NoProfile -File .\build.ps1
 ```
 
-The build creates `dist\Drownin-Mini-Lecteur.exe`. The WPF interface and media controls are in `src/MiniLecteur.ps1`. The Windows launcher is in `src/Launch.cs`.
+The build creates `dist\Drownin-Mini-Lecteur.exe` and `dist\Drownin-Playlist-Host.exe`. Run `Register-PlaylistHost.ps1` from the repository root, then load the `extension` folder as an unpacked Brave extension.
 
 ## Licence
 

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Drownin Playlist",
+  "version": "1.1.2",
+  "description": "Show the playlist open in Spotify Web and play selected tracks from Drownin.",
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://open.spotify.com/*"
+  ],
+  "background": {
+    "service_worker": "bridge.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://open.spotify.com/*"
+      ],
+      "js": [
+        "playlist.js"
+      ]
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvcYjn2Inp9xKPfyJzpDJoEWrvhKvnrgtg2rFOwZCcpgkFUrfdf27x+g5vof7Reil4MtzdF6DAjUKoxrg/Be3f4f+j6GVLMvyDs+Msnav7bxN5uMNQvaTHVGlMB/vkyQHTCmeLY4iKi6dI9pJ7MegWf0pCnSN76YphrLAT1IqihZBsB7h57Es53ImkNWJnS/6ViU6FOqubc80evPn19gfOnCriwBIbjuqDAYlh+C1ejmYkMcuttC777Xq58K92TvEOOUfUcGjrCMllfM3/M+485WF5ZzkuhTnpaM0FzpfmtBV+WxaU/tfoJpnwfNRFvqtwNhIV4l8p8FsxRJ+0XZQkQIDAQAB"
+}
