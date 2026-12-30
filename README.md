@@ -1,6 +1,6 @@
 # Drownin Mini Player
 
-[![Download Drownin Mini Player for Windows (.exe)](docs/bouton-telecharger.png)](https://github.com/ZERRADMOUNAIM/drownin-mini-lecteur/releases/latest/download/Drownin-Mini-Lecteur.exe)
+[![Download Drownin Mini Player for Windows (.exe)](docs/bouton-telecharger.png)](https://github.com/ZERRADMOUNAIM/drownin-mini-lecteur/releases/latest/download/Drownin-Mini-Lecteur.exe) [![Download the Brave extension (.zip)](docs/download-brave-extension.png)](https://github.com/ZERRADMOUNAIM/drownin-mini-lecteur/releases/latest/download/Drownin-Brave-Extension.zip)
 
 Drownin is a free, always-on-top Windows mini-player for Spotify Web in Brave. It shows the cover art, track, artist, and playback progress. It is an independent project.
 
