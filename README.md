@@ -60,6 +60,8 @@ Right-click the player for a menu to switch modes or close it.
 
 ![Opening a playlist, searching by title or artist, selecting a track, and seeking on the playback bar](docs/captures/playlist-search.gif)
 
+[See the v1.2.3 update on X](https://x.com/jghanbo/status/2138075549733998637).
+
 ### Animated demo
 
 ![Drownin above the Windows 11 taskbar. The demo switches to compact mode, collapses into a disc after a desktop click, and reopens when the disc is clicked.](docs/captures/demo-trois-modes.gif)
